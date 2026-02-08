@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena Battle Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>⚔️ ARENA BATTLE ⚔️</h1>
+        <div class="wallet-box">
+            GOLD: <span id="wallet-amount">100</span> 💰
+        </div>
+    </header>
+
+    <main class="arena-container">
+        
+        <div class="card" id="p1-card">
+            <div class="img-container">
+                <img id="p1-img" src="" alt="Player 1">
+                <span id="p1-class" class="badge">Class</span>
+            </div>
+            <h2 id="p1-name">Loading...</h2>
+            
+            <div class="weapon-box">
+                <img id="p1-weapon-img" src="" alt="weapon">
+                <span id="p1-weapon">Weapon</span>
+            </div>
+
+            <div class="stats">
+                <div class="health-bar-bg">
+                    <div id="p1-hp-fill" class="health-bar-fill"></div>
+                    <span class="hp-text"><span id="p1-hp">100</span> / <span id="p1-max-hp">100</span></span>
+                </div>
+                <p>Attack: <span id="p1-atk">10</span></p>
+                <p class="ability">Ability: <span id="p1-ability">-</span></p>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="betting-panel">
+                <h3>Place Your Bet!</h3>
+                <input type="number" id="bet-input" placeholder="Amount" min="1">
+                <div class="buttons">
+                    <button class="btn-left" onclick="startBattle('p1')">Bet Left</button>
+                    <button class="btn-right" onclick="startBattle('p2')">Bet Right</button>
+                </div>
+            </div>
+
+            <div id="battle-log" class="log-box">
+                <p>Waiting for fight initialization...</p>
+            </div>
+
+            <button id="reset-btn" class="btn-reset hidden" onclick="generateNewFight()">Find New Opponents ↻</button>
+        </div>
+
+        <div class="card" id="p2-card">
+            <div class="img-container">
+                <img id="p2-img" src="" alt="Player 2">
+                <span id="p2-class" class="badge">Class</span>
+            </div>
+            <h2 id="p2-name">Loading...</h2>
+
+            <div class="weapon-box">
+                <img id="p2-weapon-img" src="" alt="weapon">
+                <span id="p2-weapon">Weapon</span>
+            </div>
+
+            <div class="stats">
+                <div class="health-bar-bg">
+                    <div id="p2-hp-fill" class="health-bar-fill"></div>
+                    <span class="hp-text"><span id="p2-hp">100</span> / <span id="p2-max-hp">100</span></span>
+                </div>
+                <p>Attack: <span id="p2-atk">10</span></p>
+                <p class="ability">Ability: <span id="p2-ability">-</span></p>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
